@@ -1,0 +1,8 @@
+:root{font:16px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#183631;background:#f4f7f1;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{background:#fff;border:1px solid #dce4dc;border-top:5px solid #135e57;border-radius:18px;padding:clamp(24px,5vw,54px);max-width:555px;width:100%}
+header{display:flex;align-items:center;gap:10px}header strong{font-size:21px}header span{font-size:13px;color:#61716a}
+h1{font-size:clamp(32px,6vw,43px);line-height:1.2;letter-spacing:-.04em;margin:35px 0 9px}p{margin:0;color:#49615b}
+button{margin-top:25px;border:none;border-radius:9px;background:#135e57;color:white;padding:12px 18px;line-height:1.5;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
+button:hover{background:#104b47}button:focus-visible{outline:3px solid #81bda7;outline-offset:3px}button:disabled{opacity:.65}button span{margin-left:12px}
+section{margin-top:35px;border-top:1px solid #dce4dc;padding-top:20px}h2{font-size:16px;margin:0 0 5px}section p,#status{font-size:14px}#status:not(:empty){margin-top:10px}

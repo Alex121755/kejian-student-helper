@@ -1,0 +1,95 @@
+.bxbh-requirements, .bxbh-upload {
+  box-sizing: border-box;
+  font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  color: #17382f;
+}
+.bxbh-requirements {
+  padding: 12px 14px;
+  margin: 8px 0 10px;
+  background: #f4f9f6;
+  border: 1px solid #cde2d5;
+  border-radius: 10px;
+}
+.bxbh-label {
+  color: #346a54;
+  font-size: 13px;
+  font-weight: 650;
+  margin: 0 0 5px;
+}
+.bxbh-title { font-size: 17px; font-weight: 650; }
+.bxbh-due, .bxbh-status { margin: 4px 0; font-size: 13px; color: #53635b; }
+.bxbh-copy { white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0; }
+.bxbh-copy a, .bxbh-retry { color: #176947; text-decoration: underline; }
+.bxbh-retry { background: none; border: none; cursor: pointer; }
+.bxbh-label { margin: 12px 0 4px; }
+.bxbh-upload { margin: 0 0 4px; }
+.bxbh-drop {
+  display: block;
+  width: 100%;
+  min-height: 62px;
+  padding: 12px;
+  border: 1.5px dashed #70a388;
+  border-radius: 8px;
+  color: #205e41;
+  background: #f7fbf8;
+  cursor: pointer;
+  text-align: center;
+  font: inherit;
+  font-weight: 600;
+}
+.bxbh-drop:is(:hover, :focus-visible, .bxbh-over) { background: #e1f2e6; border-color: #176947; }
+.bxbh-drop:focus-visible { outline: 2px solid #176947; outline-offset: 2px; }
+.bxbh-drop:disabled { opacity: .65; cursor: progress; }
+.bxbh-status { overflow-wrap: anywhere; }
+.bxbh-status:empty { margin: 0; }
+.bxbh-folded { display: none !important; }
+.bxbh-other {
+  display: block;
+  width: fit-content;
+  margin: 3px 0 4px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #286b50;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.bxbh-other:hover { text-decoration: underline; }
+.bxbh-other:focus-visible { outline: 2px solid #176947; outline-offset: 2px; }
+/* Let the original submit bar follow the attachments. Long drafts still scroll
+   inside the portal's original content area, independently of the bar. */
+div.bxbh-form-body {
+  flex: 0 1 auto;
+  height: auto;
+  min-height: 0;
+}
+div.bxbh-actions {
+  margin-top: 6px;
+  box-shadow: none;
+}
+
+
+/* Keep the teacher's instructions alongside the editor on larger portal windows. */
+.bxbh-wide-form {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(390px, 1.2fr);
+  gap: 0 18px;
+  align-content: start;
+  align-items: start;
+}
+.bxbh-wide-form > :first-child { grid-column: 1 / -1; }
+.bxbh-wide-form > .bxbh-requirements {
+  grid-column: 1;
+  grid-row: 2 / span 4;
+  position: sticky;
+  top: 4px;
+  max-height: 62vh;
+  overflow-y: auto;
+  min-width: 0;
+  margin-top: 0;
+}
+.bxbh-wide-form > .bxbh-upload { grid-column: 2; grid-row: 2; }
+.bxbh-wide-form > .bxbh-other { grid-column: 2; grid-row: 3; }
+.bxbh-wide-form > .tinymce-container { grid-column: 2; grid-row: 4; min-width: 0; }
+.bxbh-wide-form > .tinymce-container + * { grid-column: 2; grid-row: 5; min-width: 0; }

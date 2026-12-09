@@ -1,0 +1,92 @@
+{
+  "manifest_version": 3,
+  "name": "课间 · 伴学邦学生助手",
+  "version": "1.2.1",
+  "description": "在浏览器侧栏查看课表，把作业文件拖到待交列表，在指定日期添加 Quiz、考试等提醒。",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "打开课间学生助手",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": [
+    "scripting",
+    "sidePanel",
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://student.banxuebang.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://student.banxuebang.com/achievement_detail*"
+      ],
+      "js": [
+        "course-context.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://student.banxuebang.com/*"
+      ],
+      "js": [
+        "assignments.js"
+      ],
+      "css": [
+        "assignments.css"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://student.banxuebang.com/achievement_detail*"
+      ],
+      "js": [
+        "quick-compose.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://student.banxuebang.com/*"
+      ],
+      "js": [
+        "grades.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://student.banxuebang.com/*"
+      ],
+      "js": [
+        "session-watch.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "incognito": "split",
+  "side_panel": {
+    "default_path": "popup.html"
+  }
+}
